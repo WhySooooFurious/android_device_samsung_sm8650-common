@@ -2,6 +2,13 @@
 # client lib), so apps probing the service get find denials.
 # The hal_attribute_service() neverallow only permits find by a
 # fixed set of app types; platform-private types (e.g.
-# permissioncontroller_app) are not vendor-visible, so allow the
-# vendor-visible system_app type only.
+# permissioncontroller_app) are not vendor-visible. The only
+# vendor-visible probing domains are system_app (allowed) and
+# priv_app_36 (priv-apps targeting SDK <= 36, dontaudited).
 allow system_app vendor_hal_qspmhal_service:service_manager { find };
+# The hal_attribute_service() neverallow (qcom qspmhal.te) permits find
+# only by a fixed set (system_app, atrace, shell, traceur_app, ...), so
+# an explicit allow for the other probing domain (priv_app_36) is not
+# possible. The QSPM daemon is not packaged anyway; suppress the find
+# denial log for it with dontaudit instead.
+dontaudit priv_app_36 vendor_hal_qspmhal_service:service_manager { find };
