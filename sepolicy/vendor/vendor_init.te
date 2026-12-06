@@ -16,3 +16,11 @@ allow vendor_init spen_efs_file:dir create_dir_perms;
 # UWB calibration
 allow vendor_init sec_efs_file:dir create_dir_perms;
 allow vendor_init sec_efs_file:file setattr;
+
+# Device-stack vendor.prop (and the stock vendor rc) set audio/BT tuning
+# props at boot: persist.audio.*, persist.vendor.bt.*, audio.sys.*. The A17
+# platform policy no longer lets vendor_init set these types.
+allow vendor_init audio_prop:property_service set;
+# vendor_bluetooth_prop is the vendor-settable BT prop type; the platform
+# bluetooth_prop is neverallow-protected from vendor_init (property.te).
+allow vendor_init vendor_bluetooth_prop:property_service set;

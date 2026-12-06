@@ -2,6 +2,11 @@
 vendor.bluetooth_fw_ver u:object_r:vendor_bluetooth_prop:s0
 vendor.bluetooth_nv_ver u:object_r:vendor_bluetooth_prop:s0
 
+# vendor.prop sets these at boot; they must be vendor-settable.
+persist.vendor.bt.a2dp_offload_cap    u:object_r:vendor_bluetooth_prop:s0
+persist.vendor.bt.aac_frm_ctl.enabled u:object_r:vendor_bluetooth_prop:s0
+persist.vendor.bt.aac_vbr_frm_ctl.enabled u:object_r:vendor_bluetooth_prop:s0
+
 # NFC
 ro.vendor.nfc.          u:object_r:vendor_sec_nfc_prop:s0
 
