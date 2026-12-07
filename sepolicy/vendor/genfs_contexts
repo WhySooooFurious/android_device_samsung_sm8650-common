@@ -105,3 +105,7 @@ genfscon sysfs "/devices/virtual/vib_info_class/vib_support_info/functions"   u:
 
 # Wi-Fi
 genfscon sysfs "/wifi" u:object_r:sysfs_wifi:s0
+
+# Wifi (cnss) debug sysfs - wifi_qcom.rc writes dump_mode on the
+# vendor.wlan.ramdump_mode trigger
+genfscon sysfs "/kernel/cnss"                                   u:object_r:sysfs_wifi:s0

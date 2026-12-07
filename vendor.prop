@@ -186,7 +186,8 @@ ro.vendor.nfc.support.nonaid=true
 ro.vendor.nfc.support.uicc=true
 
 # NTP
-persist.backup.ntpServer=0.pool.ntp.org
+# Removed: unmapped (default_prop) -> vendor_init (init subcontext) denied every boot.
+# No /vendor/bin consumer on this ROM; system NTP is independent of this value.
 
 # Netflix
 ro.netflix.bsp_rev=Q8650-37577-1

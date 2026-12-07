@@ -27,3 +27,6 @@ allow vendor_init vendor_bluetooth_prop:property_service set;
 
 # vendor.prop sets the Samsung NFC info props (ro.vendor.nfc.*) at boot
 allow vendor_init vendor_sec_nfc_prop:property_service set;
+
+# wifi_qcom.rc writes /sys/kernel/cnss/dump_mode on the ramdump trigger
+allow vendor_init sysfs_wifi:file { open write getattr };

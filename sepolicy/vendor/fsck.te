@@ -5,3 +5,8 @@ allow fsck {
     sec_efs_block_device
     carrier_block_device
 }:blk_file rw_file_perms;
+
+# Early-boot probe cluster: fsck searches the battery sysfs dir and reads
+# the vm-bootsys partition it checks. Both benign; grants restore stock.
+allow fsck sysfs_batteryinfo:dir search;
+allow fsck vendor_custom_ab_block_device:blk_file { open getattr read };

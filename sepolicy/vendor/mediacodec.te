@@ -1,0 +1,4 @@
+# A media component reads the SoC subset_parts sysfs node (capability
+# detection). The QCOM neverallow exclusion for mediacodec is added
+# in-place in device/qcom/sepolicy_vndr/sm8650 (tracked in allfix.py).
+allow mediacodec vendor_sys_nonsp_comp:file { open getattr read };

@@ -8,3 +8,6 @@ allow tee sec_efs_file:file create_file_perms;
 allow tee kmsg_device:chr_file rw_file_perms;
 
 set_prop(tee, vendor_qseecomd_prop)
+
+# qseecomd (TEE) reads the GPT block device at boot (integrity probe)
+allow tee vendor_gpt_block_device:blk_file { open getattr read };

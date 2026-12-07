@@ -213,8 +213,10 @@ on post-fs-data
 # POC
 	mkdir /efs/etc/poc 0700 system system
 	chmod 700 /efs/etc/poc
-	mkdir /cache/poc 0700 system system
-	chmod 700 /cache/poc
+	# A17 has no /cache partition; these legacy lines fail (SELinux +
+	# missing target) every boot. Removed to silence init->cache denials.
+	# mkdir /cache/poc 0700 system system
+	# chmod 700 /cache/poc
 
 	chown system system /dev/poc
 	chmod 0660 /dev/poc
