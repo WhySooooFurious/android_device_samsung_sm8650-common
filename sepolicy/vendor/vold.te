@@ -1,0 +1,4 @@
+# sec_efs_file is a vendor-declared type, so this rule lives on the vendor
+# side (the platform efs_file dontaudit is in system/sepolicy/private/vold.te).
+# vold scans the Samsung secure-EFS partition root at boot; benign.
+dontaudit vold sec_efs_file:dir { read open getattr search };

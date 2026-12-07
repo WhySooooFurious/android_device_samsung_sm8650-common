@@ -1,0 +1,3 @@
+# modprobe probes a scheduling-priority capability at boot. The kernel
+# ignores the decline and loads modules at normal priority. Benign.
+dontaudit vendor_modprobe self:capability sys_nice;

@@ -10,3 +10,7 @@ allow fsck {
 # the vm-bootsys partition it checks. Both benign; grants restore stock.
 allow fsck sysfs_batteryinfo:dir search;
 allow fsck vendor_custom_ab_block_device:blk_file rw_file_perms;
+
+# fsck.f2fs stats the UFS sysfs partition node to identify the device.
+# Informational probe; the check completes regardless.
+dontaudit fsck sysfs:file { getattr read };
