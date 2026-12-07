@@ -7,6 +7,8 @@ allow hal_uwb_default vendor_uwb_data_file:dir rw_dir_perms;
 allow hal_uwb_default vendor_uwb_data_file:file create_file_perms;
 
 # The UWB HAL reads a few unmapped props at init (default_prop fallback).
-# Scoped read-only allow for this domain; prop identity not extractable
-# statically (all statically-found prop names are already mapped).
-allow hal_uwb_default default_prop:file { open getattr read map };
+# default_prop is system-internal: Treble neverallows (property.te:172/:272)
+# block any grant to a vendor domain, and the prop identity is not statically
+# extractable. Suppress the denial log instead (same pattern as the QSPM
+# dontaudit); the reads keep failing exactly as they do today.
+dontaudit hal_uwb_default default_prop:file { open getattr read map };
