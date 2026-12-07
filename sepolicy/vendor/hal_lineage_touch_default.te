@@ -1,2 +1,6 @@
 allow hal_lineage_touch_default vendor_sysfs_touchscreen:dir search;
 allow hal_lineage_touch_default vendor_sysfs_touchscreen_writable:file rw_file_perms;
+
+
+# S pen: search the sec_epen sysfs node
+allow hal_lineage_touch_default vendor_sysfs_spen:dir search;

@@ -11,3 +11,8 @@ set_prop(tee, vendor_qseecomd_prop)
 
 # qseecomd (TEE) reads the GPT block device at boot (integrity probe)
 allow tee vendor_gpt_block_device:blk_file { open getattr read };
+
+
+# qseecomd boot-time probes of unlabeled device nodes + XBL partitions
+dontaudit tee device:chr_file { read write };
+dontaudit tee vendor_xbl_block_device:blk_file { read open getattr };
