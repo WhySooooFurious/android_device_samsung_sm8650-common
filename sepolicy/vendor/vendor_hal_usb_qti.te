@@ -1,1 +1,4 @@
 allow vendor_hal_usb_qti vendor_sysfs_battery:dir search;
+
+# USB HAL checks charging/battery state (OTG decisions)
+r_dir_file(vendor_hal_usb_qti, sysfs_batteryinfo)
