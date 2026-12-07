@@ -39,3 +39,10 @@ binder_call(hal_camera_default, system_app)
 allow hal_camera_default vendor_sysfs_display:dir search;
 allow hal_camera_default vendor_sysfs_display:file { read write open getattr };
 
+
+# The camera provider writes postprocess/eraw/native dumps under
+# /data/vendor/postprocess (labeled vendor_camera_data_file)
+allow hal_camera_default vendor_camera_data_file:dir create_dir_perms;
+allow hal_camera_default vendor_camera_data_file:file create_file_perms;
+allow hal_camera_default vendor_camera_data_file:dir rw_dir_perms;
+allow hal_camera_default vendor_camera_data_file:file rw_file_perms;

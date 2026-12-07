@@ -1,1 +1,4 @@
 allow vendor_qti_init_shell kmsg_device:chr_file rw_file_perms;
+
+# init.qcom.post_boot.sh chowns the cpu freq tuning nodes (stock behavior)
+allow vendor_qti_init_shell sysfs_devices_system_cpu:file setattr;

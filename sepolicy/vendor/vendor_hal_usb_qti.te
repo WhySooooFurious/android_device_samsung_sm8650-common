@@ -2,3 +2,6 @@ allow vendor_hal_usb_qti vendor_sysfs_battery:dir search;
 
 # USB HAL checks charging/battery state (OTG decisions)
 r_dir_file(vendor_hal_usb_qti, sysfs_batteryinfo)
+
+# Reads the battery 'type' node (USB type detection); dir search already granted
+allow vendor_hal_usb_qti vendor_sysfs_battery:file { open getattr read };
